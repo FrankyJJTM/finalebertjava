@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox styleClass="root-pane" stylesheets="@styles.css" spacing="12"
+      xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="franky_torrres.finalp.controller.MainController">
+
+    <!-- Barra superior estilo sistema -->
+    <HBox styleClass="topbar" alignment="CENTER_LEFT" spacing="12">
+        <VBox spacing="2">
+            <Label text="MADERA &amp; ALMA — SISTEMA DE GESTIÓN" styleClass="topbar-title"/>
+            <Label text="Módulo de Pedidos • Base de Datos MySQL (final)" styleClass="topbar-sub"/>
+        </VBox>
+    </HBox>
+
+    <VBox spacing="12" VBox.vgrow="ALWAYS">
+        <padding>
+            <Insets top="4" right="16" bottom="16" left="16"/>
+        </padding>
+
+        <!-- Tarjeta de registro de pedido -->
+        <VBox styleClass="card" spacing="10">
+            <Label text="NUEVO PEDIDO" styleClass="section-label"/>
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <TextField fx:id="txtCliente" promptText="Cliente" prefWidth="160"/>
+                <TextField fx:id="txtTelefono" promptText="Teléfono" prefWidth="130"/>
+                <ComboBox fx:id="cmbProducto" promptText="Selecciona un mueble" prefWidth="260"/>
+                <TextField fx:id="txtCantidad" promptText="Cant." text="1" prefWidth="65"/>
+                <TextField fx:id="txtTotal" promptText="Total S/" text="1450.00" prefWidth="95"/>
+            </HBox>
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <TextField fx:id="txtDetalles" promptText="Detalles de fabricación, medidas o acabados..." HBox.hgrow="ALWAYS"/>
+                <Button text="Guardar Pedido" onAction="#guardarPedido" styleClass="btn-primary"/>
+            </HBox>
+        </VBox>
+
+        <!-- Tarjeta de tabla y acciones -->
+        <VBox styleClass="card" spacing="10" VBox.vgrow="ALWAYS">
+            <Label text="REGISTRO DE PEDIDOS" styleClass="section-label"/>
+
+            <TableView fx:id="tabla" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colId" text="ID" prefWidth="55"/>
+                    <TableColumn fx:id="colCliente" text="Cliente" prefWidth="145"/>
+                    <TableColumn fx:id="colTel" text="Teléfono" prefWidth="115"/>
+                    <TableColumn fx:id="colProd" text="Producto" prefWidth="210"/>
+                    <TableColumn fx:id="colCant" text="Cant." prefWidth="60"/>
+                    <TableColumn fx:id="colTotal" text="Total (S/)" prefWidth="95"/>
+                    <TableColumn fx:id="colEstado" text="Estado" prefWidth="115"/>
+                    <TableColumn fx:id="colDet" text="Detalles" prefWidth="210"/>
+                </columns>
+            </TableView>
+
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Estado:" styleClass="section-label"/>
+                <ComboBox fx:id="cmbEstado" prefWidth="140"/>
+                <Button text="Cambiar Estado" onAction="#actualizarEstadoSeleccionado" styleClass="btn-secondary"/>
+                <Button text="Eliminar" onAction="#eliminarSeleccionado" styleClass="btn-danger"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="Refrescar" onAction="#cargarPedidos" styleClass="btn-secondary"/>
+            </HBox>
+        </VBox>
+    </VBox>
+</VBox>
